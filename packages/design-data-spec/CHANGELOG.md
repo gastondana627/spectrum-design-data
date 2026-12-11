@@ -1,5 +1,27 @@
 # @adobe/design-data-spec
 
+## 8.0.0
+
+### Major Changes
+
+- [#2565](https://github.com/adobe/spectrum-design-data/pull/2565) [`840f13e`](https://github.com/adobe/spectrum-design-data/commit/840f13e15b84c9c636ddfb4825a49b395face287) Thanks [@GarthDB](https://github.com/GarthDB)! - Retire `context` selectors in visual recipes. The `relationshipSelector` schema no
+  longer accepts `context`, and SPEC-062 reports a selector that names it or that
+  names neither `part` nor `between`. A selector names `property` and its structured
+  identity (`attribute`, `part`, `between`). A relationship record keeps `context` as
+  a label only; the spec sheet still groups by it and SPEC-087 `derived` entries still
+  name it. Existing datasets still load and render; `validate-dataset` now reports
+  their context selectors as errors.
+
+### Minor Changes
+
+- [#2555](https://github.com/adobe/spectrum-design-data/pull/2555) [`2eb425c`](https://github.com/adobe/spectrum-design-data/commit/2eb425c8144760d412f573ec42b3303c0bd86d2d) Thanks [@GarthDB](https://github.com/GarthDB)! - SPEC-090 (relationship context fields agree with the `context` string) is now an error, not a
+  warning. A deprecated record (`lifecycle.deprecatedIn`) is skipped, as SPEC-134 skips it. SPEC-062
+  now also reports a recipe `relationship` selector that names none of `context`, `part` and
+  `between` ("names neither part nor between"), matching the visual schema; `validate-dataset` never
+  schema-checks base visuals, so the Rust rule needs the check. The conformance suite gains
+  `invalid/SPEC-062-bare` and a deprecated mismatched record in `valid/SPEC-090`. No current dataset
+  changes: both checks report 0 on the shipped data.
+
 ## 7.21.1
 
 ### Patch Changes

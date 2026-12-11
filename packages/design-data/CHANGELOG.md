@@ -1,5 +1,37 @@
 # @adobe/spectrum-design-data
 
+## 4.25.0
+
+### Minor Changes
+
+- [#2563](https://github.com/adobe/spectrum-design-data/pull/2563) [`deee912`](https://github.com/adobe/spectrum-design-data/commit/deee912a6b9418264c2e0f4c03409a73239f924f) Thanks [@GarthDB](https://github.com/GarthDB)! - Add a visual recipe for action-bar.
+  - The bar draws its container (height, minimum width, padding, rounding, background and
+    drop shadow), the close button, the item counter and the actions, in light, dark and
+    wireframe and on the desktop and mobile scales.
+  - action-bar gains a `text` option (the item counter) and an `action-group` slot that takes
+    the action buttons. A `content` anatomy part holds the close button and the counter, so the
+    4px gap between them and the 24px gap before the actions are both drawn.
+  - Not drawn yet: the emphasized variant, and the border in the dark theme.
+
+- [#2564](https://github.com/adobe/spectrum-design-data/pull/2564) [`fc790ad`](https://github.com/adobe/spectrum-design-data/commit/fc790ade0df4eabc26330129d249f05c863750c1) Thanks [@GarthDB](https://github.com/GarthDB)! - Add the visual recipe for avatar-group.
+  - The avatars slot draws each avatar through the avatar recipe, with a
+    stroke, side by side. Figma overlaps them by a quarter of the avatar
+    size; that is not drawn yet (no overlap token, and a numeric size
+    condition does not match in the engine).
+  - The label is an optional part (`presentWhen` the `label` option is
+    set); with it off the group draws no label and no gap.
+  - Add a four-avatar demo, goldens and snapshots; avatar-group moves from
+    L2 to L3.
+
+### Patch Changes
+
+- [#2556](https://github.com/adobe/spectrum-design-data/pull/2556) [`5b720ea`](https://github.com/adobe/spectrum-design-data/commit/5b720ea347d6b5e3cc2fff0b0978aba4814a3429) Thanks [@GarthDB](https://github.com/GarthDB)! - Convert the eight remaining `context` selectors in the avatar visuals to
+  structured selectors. Rendering is unchanged; avatar moves from L2 to L3.
+
+- [#2554](https://github.com/adobe/spectrum-design-data/pull/2554) [`437bb0c`](https://github.com/adobe/spectrum-design-data/commit/437bb0c90ea767c8c1d3dab8f3ff52a310b310e9) Thanks [@GarthDB](https://github.com/GarthDB)! - Build the spec-sheet Accessibility section from the behavior contract for components that have
+  a contract but no `accessibility` block. The sheets for segmented-text-field, in-field-button,
+  floating-action-button, date-field and time-field gain an Accessibility section.
+
 ## 4.24.0
 
 ### Minor Changes
