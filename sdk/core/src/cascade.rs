@@ -17,7 +17,7 @@
 //! 4. Tie-break by document order (file path lexicographic, then array index).
 //! 5. Resolve alias chain on the winner.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
 use crate::graph::{ModeSetRecord, TokenGraph, TokenRecord};
 use crate::query::{matches_name_field, ComponentBindings};
@@ -385,7 +385,7 @@ pub fn token_identity_key(
 /// so tokens sharing a property but differing by state/variant/colorRole are not
 /// collapsed into one arbitrary winner.
 pub fn resolve_dataset(graph: &TokenGraph, ctx: &ResolutionContext) -> Vec<TokenRecord> {
-    let mut groups: HashMap<String, Vec<TokenRecord>> = HashMap::new();
+    let mut groups: BTreeMap<String, Vec<TokenRecord>> = BTreeMap::new();
     for t in graph.tokens.values() {
         let key = t
             .raw
@@ -1335,6 +1335,47 @@ mod tests {
             assert!(legacy_keys(&g).contains_key("zz-icon-long-size-100"));
             let ctx = std::collections::HashMap::new();
             assert!(resolve_reference_in(&g, "zz-icon-long-size-100", &ctx, None).is_some());
+        }
+
+        #[test]
+        fn resolve_dataset_returns_deterministic_sorted_order() {
+            let pairs = vec![
+                (
+                    "z".into(),
+                    std::path::PathBuf::from("z.json"),
+                    serde_json::json!({
+                        "name": {"property": "zeta-token"},
+                        "value": "1px",
+                        "uuid": "00000000-0000-4000-8000-000000000001"
+                    }),
+                ),
+                (
+                    "a".into(),
+                    std::path::PathBuf::from("a.json"),
+                    serde_json::json!({
+                        "name": {"property": "alpha-token"},
+                        "value": "2px",
+                        "uuid": "00000000-0000-4000-8000-000000000002"
+                    }),
+                ),
+                (
+                    "m".into(),
+                    std::path::PathBuf::from("m.json"),
+                    serde_json::json!({
+                        "name": {"property": "mid-token"},
+                        "value": "3px",
+                        "uuid": "00000000-0000-4000-8000-000000000003"
+                    }),
+                ),
+            ];
+            let g = crate::graph::TokenGraph::from_pairs(pairs);
+            let ctx = ResolutionContext::new();
+            let first: Vec<String> = resolve_dataset(&g, &ctx).into_iter().map(|t| t.name).collect();
+            for _ in 0..5 {
+                let next: Vec<String> = resolve_dataset(&g, &ctx).into_iter().map(|t| t.name).collect();
+                assert_eq!(next, first);
+            }
+            assert_eq!(first, vec!["a", "m", "z"]);
         }
     }
 }
