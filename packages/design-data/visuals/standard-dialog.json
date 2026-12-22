@@ -106,6 +106,18 @@
         "overflow": {
           "value": "wrap"
         },
+        "fontFamily": {
+          "relationship": {
+            "property": "font-family",
+            "part": "title"
+          }
+        },
+        "fontWeight": {
+          "relationship": {
+            "property": "font-weight",
+            "part": "title"
+          }
+        },
         "fontSize": [
           {
             "when": {
@@ -128,6 +140,12 @@
             }
           }
         ],
+        "lineHeight": {
+          "relationship": {
+            "property": "line-height",
+            "part": "title"
+          }
+        },
         "color": {
           "relationship": {
             "property": "color",
@@ -258,6 +276,9 @@
         },
         "align": {
           "value": "center"
+        },
+        "justify": {
+          "value": "end"
         },
         "gap": {
           "token": {
