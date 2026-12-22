@@ -53,13 +53,16 @@ tasks:
       - "pkg/web"
     toolchain: "system"
 
-  # The publishable package: node and web builds plus `variants/` and `catalog.json` from
-  # `design-data site --data-only`. Never committed.
+  # The publishable package: node and web builds (via deps) plus `variants/` and
+  # `catalog.json` from `design-data site --data-only`. Never committed.
   build-package:
     command: bash
     args:
       - -c
-      - 'export PATH="$HOME/.cargo/bin:$PATH" && node scripts/build.mjs && node scripts/build.mjs web && node scripts/build-data.mjs'
+      - 'export PATH="$HOME/.cargo/bin:$PATH" && node scripts/build-data.mjs'
+    deps:
+      - build
+      - build-web
     inputs:
       - "@globs(renderer)"
       - "scripts/build-data.mjs"
@@ -71,8 +74,6 @@ tasks:
       - "/packages/design-data/tokens/*.tokens.json"
       - "/packages/design-data/icons/*.json"
     outputs:
-      - "pkg/node"
-      - "pkg/web"
       - "variants"
       - "catalog.json"
       - "OFL-SourceSans3.txt"
